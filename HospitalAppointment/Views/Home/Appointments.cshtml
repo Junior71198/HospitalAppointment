@@ -1,0 +1,33 @@
+﻿@model IEnumerable<Appointment>
+
+<div>  
+    
+    <br />
+    <br />
+
+
+<table class="table table-bordered table-striped text-center">
+    <thead class="table-dark">
+        <tr>
+            <th>Patient Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Doctor Name</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.PatientName</td>
+                <td>@item.Date.ToString("yyyy-MM-dd")</td>
+                <td>@item.Time.ToString("hh:mm tt")</td>
+                    <td>@item.Doctors.Name</td>
+            </tr>
+        }
+        
+    </tbody>
+</table>
+
+</div>
